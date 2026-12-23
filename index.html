@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toumey Beauty & Shine | Bijoux & Parfums à Conakry</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            cream: '#F3EFE9',
+            noir: '#1A1918',
+            charcoal: '#2D2B29',
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DFC186',
+              dark: '#A3803E',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Animations fluides de type motion design */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slowZoom {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-fade-up-delay-1 {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .animate-fade-up-delay-2 {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+    }
+
+    .animate-fade-up-delay-3 {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
+
+    .hero-bg-zoom {
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    /* Révélation au défilement via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Effet de brillance subtile sur le bouton principal */
+    .btn-gold-shimmer {
+      background: linear-gradient(90deg, #C5A059 0%, #DFC186 50%, #C5A059 100%);
+      background-size: 200% auto;
+      transition: background-position 0.6s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold-shimmer:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.4);
+    }
+
+    /* Transition douce pour les cartes produits */
+    .product-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(26, 25, 24, 0.1);
+    }
+
+    .product-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Barre de défilement élégante */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-noir font-sans antialiased selection:bg-gold/20 selection:text-noir">
+
+  <!-- ===================== HEADER FIXE (STICKY) ===================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-ivory/85 backdrop-blur-md border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo / Marque -->
+        <a href="#accueil" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center bg-noir text-gold font-serif text-lg tracking-wider transition-transform duration-300 group-hover:scale-105">
+            T
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-noir leading-none">
+              Toumey <span class="text-gold">Beauty & Shine</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-charcoal/70 mt-1">Conakry • Guinée</span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal">
+          <a href="#accueil" class="hover:text-gold transition-colors">Accueil</a>
+          <a href="#collections" class="hover:text-gold transition-colors">Collections</a>
+          <a href="#collections" data-filter-link="parfums" class="hover:text-gold transition-colors">Parfums</a>
+          <a href="#collections" data-filter-link="bijoux" class="hover:text-gold transition-colors">Bijoux</a>
+          <a href="#apropos" class="hover:text-gold transition-colors">À propos</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- Bouton CTA Header -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+             class="btn-gold-shimmer text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full inline-flex items-center gap-2 shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+            </svg>
+            Commander sur Facebook
+          </a>
+        </div>
+
+        <!-- Bouton Menu Mobile -->
+        <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded-full text-noir hover:bg-cream transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-gold/15 shadow-lg">
+      <div class="px-6 py-5 flex flex-col gap-4 text-sm font-medium text-charcoal">
+        <a href="#accueil" class="mobile-link hover:text-gold py-1">Accueil</a>
+        <a href="#collections" class="mobile-link hover:text-gold py-1">Collections</a>
+        <a href="#collections" data-filter-link="parfums" class="mobile-link hover:text-gold py-1">Parfums</a>
+        <a href="#collections" data-filter-link="bijoux" class="mobile-link hover:text-gold py-1">Bijoux</a>
+        <a href="#apropos" class="mobile-link hover:text-gold py-1">À propos</a>
+        <a href="#contact" class="mobile-link hover:text-gold py-1">Contact</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+           class="btn-gold-shimmer text-noir text-center text-xs font-semibold uppercase tracking-widest px-5 py-3.5 rounded-full mt-2">
+          Commander sur Facebook
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== SECTION HERO ===================== -->
+  <section id="accueil" class="relative min-h-[92vh] pt-20 flex items-center justify-center overflow-hidden">
+    <!-- Image de fond avec zoom lent -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1800&q=85"
+        onerror="this.onerror=null;this.src='https://placehold.co/1800x1100/1A1918/C5A059?text=Toumey+Beauty+%26+Shine';"
+        alt="Bijoux de luxe et parfums raffinés Toumey Beauty & Shine"
+        class="w-full h-full object-cover hero-bg-zoom"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-noir/70 via-noir/55 to-noir/80"></div>
+    </div>
+
+    <!-- Contenu Hero -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-ivory py-20">
+      <p class="animate-fade-up inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-gold-light border border-gold/40 bg-noir/35 backdrop-blur-sm px-5 py-2 rounded-full mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        Boutique en ligne • Conakry, Guinée
+      </p>
+
+      <h1 class="animate-fade-up-delay-1 font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.12] tracking-tight mb-6">
+        L'élégance qui révèle votre <span class="italic text-gold-light">éclat</span> à Conakry
+      </h1>
+
+      <p class="animate-fade-up-delay-2 text-base sm:text-lg text-ivory/85 font-light max-w-2xl mx-auto leading-relaxed mb-10">
+        Découvrez une sélection raffinée de bijoux intemporels et de parfums envoûtants, choisis avec soin pour sublimer chaque instant de votre quotidien et vos grandes occasions.
+      </p>
+
+      <div class="animate-fade-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#collections"
+           class="btn-gold-shimmer w-full sm:w-auto text-noir text-xs font-semibold uppercase tracking-[0.2em] px-8 py-4 rounded-full shadow-lg">
+          Découvrir les collections
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto border border-ivory/40 hover:border-gold hover:text-gold-light text-ivory text-xs font-semibold uppercase tracking-[0.2em] px-8 py-4 rounded-full backdrop-blur-sm transition-all duration-300">
+          Visiter la boutique Facebook
+        </a>
+      </div>
+    </div>
+
+    <!-- Indicateur de scroll -->
+    <a href="#collections" aria-label="Défiler vers les collections" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-ivory/70 hover:text-gold-light transition-colors flex flex-col items-center gap-2">
+      <span class="text-[10px] uppercase tracking-[0.3em]">Explorer</span>
+      <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- ===================== SECTION COLLECTIONS ===================== -->
+  <section id="collections" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- En-tête de section -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-3">Nos Collections</p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-noir mb-5">Pièces d'exception & Senteurs</h2>
+        <div class="w-16 h-[1px] bg-gold mx-auto mb-5"></div>
+        <p class="text-charcoal/80 text-sm sm:text-base font-light leading-relaxed">
+          Chaque article est sélectionné pour sa qualité, sa tenue et son raffinement. Commandez facilement en un clic avec livraison à Conakry.
+        </p>
+      </div>
+
+      <!-- Onglets de filtre -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14 reveal" role="tablist" aria-label="Filtrer les collections">
+        <button data-filter="all" class="filter-tab active bg-noir text-ivory border border-noir text-xs font-medium uppercase tracking-[0.18em] px-6 py-3 rounded-full transition-all duration-300">
+          Tous
+        </button>
+        <button data-filter="bijoux" class="filter-tab bg-transparent text-charcoal border border-gold/40 hover:border-gold hover:text-gold text-xs font-medium uppercase tracking-[0.18em] px-6 py-3 rounded-full transition-all duration-300">
+          Bijoux
+        </button>
+        <button data-filter="parfums" class="filter-tab bg-transparent text-charcoal border border-gold/40 hover:border-gold hover:text-gold text-xs font-medium uppercase tracking-[0.18em] px-6 py-3 rounded-full transition-all duration-300">
+          Parfums
+        </button>
+        <button data-filter="coffrets" class="filter-tab bg-transparent text-charcoal border border-gold/40 hover:border-gold hover:text-gold text-xs font-medium uppercase tracking-[0.18em] px-6 py-3 rounded-full transition-all duration-300">
+          Coffrets Cadeaux
+        </button>
+      </div>
+
+      <!-- Grille de produits -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Produit 1 : Bijoux -->
+        <article class="product-card reveal bg-white rounded-3xl overflow-hidden border border-gold/15 flex flex-col" data-category="bijoux">
+          <div class="relative h-72 overflow-hidden bg-cream">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE9/C5A059?text=Parure+Lumiere';"
+                 alt="Parure Collier & Boucles Lumière Dorée"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-noir/80 backdrop-blur-sm text-gold-light text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+              Bijoux
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl text-noir mb-2">Parure Lumière Dorée</h3>
+              <p class="text-sm text-charcoal/70 font-light leading-relaxed mb-4">
+                Collier fin et boucles assorties plaqués or champagne, parfaits pour illuminer vos tenues de soirée.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-charcoal/50">Prix</span>
+                <span class="font-serif text-lg font-semibold text-noir">350 000 GNF</span>
+              </div>
+              <button onclick="openOrderModal('Parure Lumière Dorée', '350 000 GNF')"
+                      class="bg-noir hover:bg-gold text-ivory hover:text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-colors duration-300">
+                Commander
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produit 2 : Parfums -->
+        <article class="product-card reveal bg-white rounded-3xl overflow-hidden border border-gold/15 flex flex-col" data-category="parfums">
+          <div class="relative h-72 overflow-hidden bg-cream">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE9/C5A059?text=Elixir+Oud+Imperial';"
+                 alt="Eau de Parfum Élixir Oud Impérial"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-noir/80 backdrop-blur-sm text-gold-light text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+              Parfums
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl text-noir mb-2">Élixir Oud & Ambre (100 ml)</h3>
+              <p class="text-sm text-charcoal/70 font-light leading-relaxed mb-4">
+                Une fragrance intense et chaleureuse aux notes d'ambre doré, de vanille et de bois de oud.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-charcoal/50">Prix</span>
+                <span class="font-serif text-lg font-semibold text-noir">450 000 GNF</span>
+              </div>
+              <button onclick="openOrderModal('Élixir Oud & Ambre (100 ml)', '450 000 GNF')"
+                      class="bg-noir hover:bg-gold text-ivory hover:text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-colors duration-300">
+                Commander
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produit 3 : Coffrets Cadeaux -->
+        <article class="product-card reveal bg-white rounded-3xl overflow-hidden border border-gold/15 flex flex-col" data-category="coffrets">
+          <div class="relative h-72 overflow-hidden bg-cream">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE9/C5A059?text=Coffret+Royal';"
+                 alt="Coffret Cadeau Éclat Royal"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-gold text-noir font-semibold text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+              Coffrets Cadeaux
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl text-noir mb-2">Coffret Signature Éclat</h3>
+              <p class="text-sm text-charcoal/70 font-light leading-relaxed mb-4">
+                L'alliance parfaite d'une eau de parfum 50 ml et d'un bracelet délicat dans un écrin de fête.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-charcoal/50">Prix</span>
+                <span class="font-serif text-lg font-semibold text-noir">650 000 GNF</span>
+              </div>
+              <button onclick="openOrderModal('Coffret Signature Éclat', '650 000 GNF')"
+                      class="bg-noir hover:bg-gold text-ivory hover:text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-colors duration-300">
+                Commander
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produit 4 : Bijoux -->
+        <article class="product-card reveal bg-white rounded-3xl overflow-hidden border border-gold/15 flex flex-col" data-category="bijoux">
+          <div class="relative h-72 overflow-hidden bg-cream">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE9/C5A059?text=Bracelet+Jonc';"
+                 alt="Bracelet Jonc Sculpté Or Champagne"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-noir/80 backdrop-blur-sm text-gold-light text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+              Bijoux
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl text-noir mb-2">Bracelet Jonc Champagne</h3>
+              <p class="text-sm text-charcoal/70 font-light leading-relaxed mb-4">
+                Design épuré et résistant en acier inoxydable doré, pensé pour un éclat durable au poignet.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-charcoal/50">Prix</span>
+                <span class="font-serif text-lg font-semibold text-noir">220 000 GNF</span>
+              </div>
+              <button onclick="openOrderModal('Bracelet Jonc Champagne', '220 000 GNF')"
+                      class="bg-noir hover:bg-gold text-ivory hover:text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-colors duration-300">
+                Commander
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produit 5 : Parfums -->
+        <article class="product-card reveal bg-white rounded-3xl overflow-hidden border border-gold/15 flex flex-col" data-category="parfums">
+          <div class="relative h-72 overflow-hidden bg-cream">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE9/C5A059?text=Brume+Florale';"
+                 alt="Eau de Parfum Rose de Velours"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-noir/80 backdrop-blur-sm text-gold-light text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+              Parfums
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl text-noir mb-2">Rose de Velours (100 ml)</h3>
+              <p class="text-sm text-charcoal/70 font-light leading-relaxed mb-4">
+                Sillage floral poudré mêlant pétales de rose fraîche, jasmin blanc et musc délicat.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-charcoal/50">Prix</span>
+                <span class="font-serif text-lg font-semibold text-noir">420 000 GNF</span>
+              </div>
+              <button onclick="openOrderModal('Rose de Velours (100 ml)', '420 000 GNF')"
+                      class="bg-noir hover:bg-gold text-ivory hover:text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-colors duration-300">
+                Commander
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produit 6 : Coffrets Cadeaux -->
+        <article class="product-card reveal bg-white rounded-3xl overflow-hidden border border-gold/15 flex flex-col" data-category="coffrets">
+          <div class="relative h-72 overflow-hidden bg-cream">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE9/C5A059?text=Coffret+Prestigieux';"
+                 alt="Coffret Duo Précieux"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 bg-gold text-noir font-semibold text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+              Coffrets Cadeaux
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl text-noir mb-2">Coffret Duo Précieux</h3>
+              <p class="text-sm text-charcoal/70 font-light leading-relaxed mb-4">
+                Une parure complète accompagnée de sa brume parfumée de sac pour offrir un souvenir inoubliable.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-charcoal/50">Prix</span>
+                <span class="font-serif text-lg font-semibold text-noir">580 000 GNF</span>
+              </div>
+              <button onclick="openOrderModal('Coffret Duo Précieux', '580 000 GNF')"
+                      class="bg-noir hover:bg-gold text-ivory hover:text-noir text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-colors duration-300">
+                Commander
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== POURQUOI NOUS CHOISIR ===================== -->
+  <section class="py-20 bg-noir text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold-light font-semibold mb-3">Notre Engagement</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ivory mb-4">Pourquoi choisir Toumey Beauty & Shine ?</h2>
+        <div class="w-16 h-[1px] bg-gold mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Engagement 1 -->
+        <div class="reveal bg-charcoal/60 border border-gold/20 rounded-3xl p-8 text-center hover:border-gold/50 transition-colors duration-300">
+          <div class="w-14 h-14 mx-auto mb-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+            </svg>
+          <div class="absolute -bottom-6 -right-4 sm:right-6 bg-noir text-ivory rounded-2xl p-5 shadow-2xl border border-gold/30 max-w-[240px]">
+            <p class="text-[10px] uppercase tracking-[0.25em] text-gold-light mb-1">Direction Générale</p>
+            <p class="font-serif text-base font-medium leading-snug">Sock Fatoumata Macky</p>
+            <p class="text-xs text-ivory/70 mt-1">Co-fondatrice & Directrice Générale</p>
+          </div>
+        </div>
+
+        <!-- Texte -->
+        <div class="reveal pt-6 lg:pt-0">
+          <p class="text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-3">À propos de nous</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-noir leading-tight mb-6">
+            Une boutique née de la passion de la beauté à Conakry
+          </h2>
+          <div class="w-16 h-[1px] bg-gold mb-6"></div>
+          <p class="text-charcoal/85 text-sm sm:text-base font-light leading-relaxed mb-5">
+            Fondée avec la volonté d'offrir aux femmes et aux hommes de Guinée des pièces accessibles mais résolument raffinées, <strong class="font-medium text-noir">Toumey Beauty & Shine</strong> réunit deux univers indissociables de l'élégance : la bijouterie délicate et la haute parfumerie.
+          </p>
+          <p class="text-charcoal/85 text-sm sm:text-base font-light leading-relaxed mb-8">
+            Co-fondée par <strong class="font-medium text-noir">Sock Fatoumata Macky</strong> et <strong class="font-medium text-noir">Diallo Elhadj Mamadou Mouctar</strong>, la boutique est dirigée au quotidien par Sock Fatoumata Macky afin d'assurer un service proche de chaque cliente, une sélection exigeante et une livraison rapide à Conakry.
+          </p>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-noir border-b-2 border-gold pb-2 hover:text-gold transition-colors">
+            Rejoindre notre communauté Facebook
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===================== NOTRE ÉQUIPE / FONDATEURS ===================== -->
+      <div class="mt-24 pt-20 border-t border-gold/20">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-3">Notre Équipe / Fondateurs</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-noir mb-4">Les fondateurs de Toumey Beauty & Shine</h3>
+          <div class="w-16 h-[1px] bg-gold mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <!-- Fondatrice 1 : Sock Fatoumata Macky -->
+          <div class="reveal bg-ivory border border-gold/25 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div class="w-20 h-20 shrink-0 rounded-full bg-noir border-2 border-gold flex items-center justify-center text-gold-light font-serif text-2xl tracking-wider shadow-md">
+              SFM
+            </div>
+            <div class="text-center sm:text-left">
+              <span class="inline-block text-[10px] uppercase tracking-[0.2em] bg-gold/15 text-gold-dark font-semibold px-3 py-1 rounded-full mb-3">
+                Direction Générale
+              </span>
+              <h4 class="font-serif text-2xl text-noir mb-1">Sock Fatoumata Macky</h4>
+              <p class="text-xs uppercase tracking-[0.15em] text-gold font-medium mb-3">
+                Co-fondatrice & Directrice Générale
+              </p>
+              <p class="text-sm text-charcoal/80 font-light leading-relaxed">
+                En charge de la direction opérationnelle, de la sélection rigoureuse des produits (bijoux et parfums) et de l'excellence du service client au quotidien à Conakry.
+              </p>
+            </div>
+          </div>
+
+          <!-- Fondateur 2 : Diallo Elhadj Mamadou Mouctar -->
+          <div class="reveal bg-ivory border border-gold/25 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div class="w-20 h-20 shrink-0 rounded-full bg-charcoal border-2 border-gold/60 flex items-center justify-center text-gold-light font-serif text-2xl tracking-wider shadow-md">
+              DM
+            </div>
+            <div class="text-center sm:text-left">
+              <span class="inline-block text-[10px] uppercase tracking-[0.2em] bg-cream border border-gold/30 text-charcoal font-semibold px-3 py-1 rounded-full mb-3">
+                Stratégie & Développement
+              </span>
+              <h4 class="font-serif text-2xl text-noir mb-1">Diallo Elhadj Mamadou Mouctar</h4>
+              <p class="text-xs uppercase tracking-[0.15em] text-gold font-medium mb-3">
+                Co-fondateur
+              </p>
+              <p class="text-sm text-charcoal/80 font-light leading-relaxed">
+                En charge de la stratégie globale et du soutien au développement de la boutique pour accompagner la croissance et le rayonnement de la marque.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="contact" class="bg-noir text-ivory border-t border-gold/20 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-ivory/10">
+        <!-- Marque -->
+        <div>
+          <h3 class="font-serif text-2xl text-gold-light mb-3">Toumey Beauty & Shine</h3>
+          <p class="text-sm text-ivory/70 font-light leading-relaxed max-w-xs">
+            Votre boutique en ligne de bijoux raffinés et de parfums d'exception à Conakry, Guinée.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.25em] text-gold mb-4 font-semibold">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-ivory/75">
+            <li><a href="#accueil" class="hover:text-gold-light transition-colors">Accueil</a></li>
+            <li><a href="#collections" class="hover:text-gold-light transition-colors">Collections</a></li>
+            <li><a href="#apropos" class="hover:text-gold-light transition-colors">À propos</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Localisation -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.25em] text-gold mb-4 font-semibold">Nous contacter</h4>
+          <p class="text-sm text-ivory/75 mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Conakry, République de Guinée
+          </p>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-gold/15 hover:bg-gold text-gold-light hover:text-noir border border-gold/40 text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full transition-all duration-300">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+            </svg>
+            Boutique Facebook
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
+        <p>&copy; 2026 Toumey Beauty & Shine. Tous droits réservés.</p>
+        <p>Conçu avec élégance pour Conakry, Guinée.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODALE DE COMMANDE RAPIDE ===================== -->
+  <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-noir/70 backdrop-blur-sm">
+    <div class="bg-ivory border border-gold/30 rounded-3xl max-w-md w-full p-7 shadow-2xl relative animate-fade-up">
+      <button onclick="closeOrderModal()" aria-label="Fermer" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream hover:bg-gold/20 flex items-center justify-center text-noir transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="text-[10px] uppercase tracking-[0.3em] text-gold font-semibold mb-2">Commande rapide</p>
+      <h3 id="modal-product-name" class="font-serif text-2xl text-noir mb-1">Produit</h3>
+      <p id="modal-product-price" class="text-sm font-medium text-gold-dark mb-5">0 GNF</p>
+
+      <p class="text-sm text-charcoal/80 font-light leading-relaxed mb-6">
+        Pour finaliser votre commande et organiser la livraison à Conakry, contactez directement <strong class="font-medium text-noir">Toumey Beauty & Shine</strong> via Facebook Messenger ou WhatsApp.
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <a id="modal-messenger-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+           class="btn-gold-shimmer text-noir text-center text-xs font-semibold uppercase tracking-widest px-5 py-3.5 rounded-full">
+          Commander sur Facebook Messenger
+        </a>
+        <a id="modal-whatsapp-link" href="https://wa.me/224000000000" target="_blank" rel="noopener noreferrer"
+           class="bg-noir hover:bg-charcoal text-ivory text-center text-xs font-semibold uppercase tracking-widest px-5 py-3.5 rounded-full transition-colors">
+          Commander via WhatsApp
+        </a>
+        <button onclick="closeOrderModal()" class="text-xs text-charcoal/60 hover:text-noir py-2 transition-colors">
+          Continuer ma visite
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPTS JS ===================== -->
+  <script>
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Filtrage des collections
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const productCards = document.querySelectorAll('.product-card');
+
+    function applyFilter(filter) {
+      filterTabs.forEach((tab) => {
+        const isActive = tab.dataset.filter === filter;
+        tab.classList.toggle('bg-noir', isActive);
+        tab.classList.toggle('text-ivory', isActive);
+        tab.classList.toggle('border-noir', isActive);
+        tab.classList.toggle('bg-transparent', !isActive);
+        tab.classList.toggle('text-charcoal', !isActive);
+        tab.classList.toggle('border-gold/40', !isActive);
+      });
+
+      productCards.forEach((card) => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('hidden');
+          card.classList.add('visible');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+    });
+
+    // Liens de navigation "Parfums" / "Bijoux" qui appliquent le filtre
+    document.querySelectorAll('[data-filter-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        applyFilter(link.dataset.filterLink);
+      });
+    });
+
+    // Modale de commande rapide
+    const orderModal = document.getElementById('order-modal');
+    const modalProductName = document.getElementById('modal-product-name');
+    const modalProductPrice = document.getElementById('modal-product-price');
+    const modalWhatsappLink = document.getElementById('modal-whatsapp-link');
+
+    function openOrderModal(name, price) {
+      modalProductName.textContent = name;
+      modalProductPrice.textContent = price;
+      const message = encodeURIComponent(`Bonjour Toumey Beauty & Shine, je souhaite commander : ${name} (${price}).`);
+      modalWhatsappLink.href = `https://wa.me/224000000000?text=${message}`;
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    // Animations fluides au défilement (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Effet d'ombre subtile sur le header au scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('shadow-md', 'bg-ivory/95');
+      } else {
+        navbar.classList.remove('shadow-md', 'bg-ivory/95');
+      }
+    });
+  </script>
+</body>
+</html>
